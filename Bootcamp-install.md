@@ -1,6 +1,8 @@
 ### 0 Ensure you have Python 2.X, git, and pip installed on your machine
 
-### 1 Install Django and Virtualenv
+### 1 Install Django, python-dev, libpq-dev and Virtualenv
+
+apt-get install python-dev libpq-dev
 
 pip install django virtualenv
 
@@ -19,20 +21,13 @@ On the project root there is a requirements.pip file
 
     pip install -U -r requirements.txt
 
-**Note:** If you are having problems with Pillow installation please take a look on a detailed installation guide at: http://pillow.readthedocs.org/en/latest/installation.html
+**Note:** If you are having problems with Pillow installation try to apt-get install libjpeg62-turbo-dev and then attempt step 3 again.
 
-### 4 Python Decouple
-As the project uses **[python-decouple][0]** you will need to create a file named **.env** on the root of the project with three values, as following:
+### 4 Database setup
 
-    DEBUG=True
-    SECRET_KEY='mys3cr3tk3y'
-    DATABASE_URL='postgres://u_bootcamp:p4ssw0rd@localhost:5432/bootcamp'
+I have included an sqlite bootcamp.db file with sample data for the webapp. If you wish to use a fresh db or a non sqlite database you will have to edit the database variable in both the ".env" file in the root directory(DjangoMetrics/.env) and the settings.py file in the bootcamp directory(/DjangoMetrics/bootcamp/settings.py).
 
-**Note:** You can use Django methods to create a new SECRET_KEY https://github.com/django/django/blob/master/django/core/management/commands/startproject.py
-
-**Note 2:** To use sqlite on development environment you can change the DATABASE_URL to something like 'sqlite:////Users/vitorfs/Development/bootcamp/db.sqlite3
-
-### 5 Syncdb
+### 5 Syncdb (Only needed if not using included database)
  
     python manage.py migrate
 
@@ -40,4 +35,6 @@ As the project uses **[python-decouple][0]** you will need to create a file name
 
     python manage.py runserver
 
-[0]: https://github.com/henriquebastos/python-decouple
+### 7 Log in
+
+If using the included database file you may sign in under sample user "jake" with password "bingo". Otherwise, follow the account creation link.
